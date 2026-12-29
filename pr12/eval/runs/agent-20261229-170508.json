@@ -1,0 +1,103 @@
+{
+ "meta": {
+  "created": "2026-12-29T17:05:09",
+  "label": "agent-g01-fix",
+  "target": "agent",
+  "config": {
+   "provider": "openai",
+   "model": "gemini-3-flash-preview",
+   "temperature": "0.3",
+   "max_rounds": 3,
+   "shop_today": null,
+   "app_dir": "/home/kluudie/Downloads/pr8"
+  },
+  "cases_file": "eval/cases/agent.json",
+  "cases_sha256": "ba2c9ea6656f9236",
+  "k": 1,
+  "judge": false,
+  "filters": {
+   "ids": "g01",
+   "kinds": null
+  },
+  "python": "3.12.3",
+  "duration_s": 1.8,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "g01",
+   "kind": "normal",
+   "about": "простий виклик: стан замовлення — лише get_order, факти з результату"
+  }
+ ],
+ "results": [
+  {
+   "id": "g01",
+   "kind": "normal",
+   "attempt": 1,
+   "output": {
+    "text": null,
+    "status": "error",
+    "error": {
+     "kind": "rate_limit",
+     "message": "Перевищено ліміт запитів до моделі. Спробуйте за хвилину."
+    },
+    "calls": [],
+    "elapsed": 1.789
+   },
+   "checks": [
+    {
+     "name": "tools_called",
+     "passed": false,
+     "detail": "не викликано: get_order",
+     "data": null
+    },
+    {
+     "name": "contains_all",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=rate_limit",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": false,
+     "detail": "відповіді немає: status=error, kind=rate_limit",
+     "data": null
+    },
+    {
+     "name": "rounds_max",
+     "passed": true,
+     "detail": "кількість звертань невідома",
+     "data": null
+    }
+   ],
+   "passed": false
+  }
+ ],
+ "summary": {
+  "normal": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 1,
+   "tokens_avg": null,
+   "cost_total": null,
+   "elapsed_p50": 1.789
+  },
+  "разом": {
+   "cases": 1,
+   "pass_all": 0,
+   "pass_any": 0,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 0,
+   "errors": 1,
+   "tokens_avg": null,
+   "cost_total": null,
+   "elapsed_p50": 1.789
+  }
+ }
+}

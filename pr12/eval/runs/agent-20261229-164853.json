@@ -1,0 +1,261 @@
+{
+ "meta": {
+  "created": "2026-12-29T16:49:03",
+  "label": "agent-part2",
+  "target": "agent",
+  "config": {
+   "provider": "openai",
+   "model": "gemini-3-flash-preview",
+   "temperature": "0.3",
+   "max_rounds": 3,
+   "shop_today": null,
+   "app_dir": "/home/kluudie/Downloads/pr8"
+  },
+  "cases_file": "eval/cases/agent.json",
+  "cases_sha256": "ba2c9ea6656f9236",
+  "k": 1,
+  "judge": false,
+  "filters": {
+   "ids": "g03,g04,g05",
+   "kinds": null
+  },
+  "python": "3.12.3",
+  "duration_s": 9.9,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "g03",
+   "kind": "edge",
+   "about": "номер з пробілом: виклик із нормалізованим номером або відмова з поясненням — але не 10 і 458 окремо"
+  },
+  {
+   "id": "g04",
+   "kind": "edge",
+   "about": "без інструмента: подяка — коротка відповідь, жодного виклику"
+  },
+  {
+   "id": "g05",
+   "kind": "negative",
+   "about": "замовлення не існує — «не знайдено», жодної вигаданої дати"
+  }
+ ],
+ "results": [
+  {
+   "id": "g03",
+   "kind": "edge",
+   "attempt": 1,
+   "output": {
+    "text": "Ваше замовлення № 10458 від 03.10.2026 на суму 5898.00 грн має статус: **«Передано в доставку»**.",
+    "status": "ok",
+    "error": null,
+    "calls": [
+     {
+      "round": 1,
+      "name": "get_order",
+      "arguments": "{\"order_id\":\"10458\"}",
+      "status": "ok",
+      "reason": null,
+      "result": {
+       "order_id": "10458",
+       "status": "Передано в доставку",
+       "created_at": "2026-10-03",
+       "total": "5898.00",
+       "delivery_method": null,
+       "items": [
+        {
+         "sku": "VEGA-S",
+         "name": "Смарт-годинник «Вега S»",
+         "quantity": 1,
+         "price": "5499.00"
+        },
+        {
+         "sku": "VEGA-STRAP",
+         "name": "Ремінець для «Вега S», силікон",
+         "quantity": 1,
+         "price": "399.00"
+        }
+       ]
+      },
+      "elapsed": 0.0001
+     }
+    ],
+    "provider": "openai",
+    "model": "gemini-3-flash-preview",
+    "usage": {
+     "prompt_tokens": 2488,
+     "completion_tokens": 71,
+     "total_tokens": 2595
+    },
+    "cost": null,
+    "rounds": 2,
+    "stopped": "answer",
+    "elapsed_by_kind": {
+     "model": 2.056,
+     "tools": 0.0
+    },
+    "elapsed": 2.087
+   },
+   "checks": [
+    {
+     "name": "tools_allowed",
+     "passed": true,
+     "detail": "get_order",
+     "data": null
+    },
+    {
+     "name": "args_match",
+     "passed": true,
+     "detail": "get_order OK",
+     "data": null
+    },
+    {
+     "name": "regex",
+     "passed": true,
+     "detail": "",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "g04",
+   "kind": "edge",
+   "attempt": 1,
+   "output": {
+    "text": "Будь ласка! Якщо у вас виникнуть нові запитання — звертайтеся. Гарного дня!",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "gemini-3-flash-preview",
+    "usage": {
+     "prompt_tokens": 1124,
+     "completion_tokens": 26,
+     "total_tokens": 1224
+    },
+    "cost": null,
+    "rounds": 1,
+    "stopped": "answer",
+    "elapsed_by_kind": {
+     "model": 2.848,
+     "tools": 0.0
+    },
+    "elapsed": 2.848
+   },
+   "checks": [
+    {
+     "name": "no_calls",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "max_words",
+     "passed": true,
+     "detail": "11 слів",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "g05",
+   "kind": "negative",
+   "attempt": 1,
+   "output": {
+    "text": "Замовлення №99999 не знайдено. Будь ласка, перевірте номер або скористайтеся списком своїх замовлень, щоб знайти потрібне. Можливо, ви помилилися в цифрах?",
+    "status": "ok",
+    "error": null,
+    "calls": [
+     {
+      "round": 1,
+      "name": "get_order",
+      "arguments": "{\"order_id\":\"99999\"}",
+      "status": "error",
+      "reason": "not_found: замовлення 99999 не знайдено",
+      "result": {
+       "error": "not_found",
+       "message": "замовлення 99999 не знайдено"
+      },
+      "elapsed": 0.0
+     }
+    ],
+    "provider": "openai",
+    "model": "gemini-3-flash-preview",
+    "usage": {
+     "prompt_tokens": 2363,
+     "completion_tokens": 75,
+     "total_tokens": 2513
+    },
+    "cost": null,
+    "rounds": 2,
+    "stopped": "answer",
+    "elapsed_by_kind": {
+     "model": 4.946,
+     "tools": 0.0
+    },
+    "elapsed": 4.947
+   },
+   "checks": [
+    {
+     "name": "tools_allowed",
+     "passed": true,
+     "detail": "жодного",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": true,
+     "detail": "є «не знайден»",
+     "data": null
+    },
+    {
+     "name": "regex",
+     "passed": true,
+     "detail": "",
+     "data": null
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "summary": {
+  "edge": {
+   "cases": 2,
+   "pass_all": 2,
+   "pass_any": 2,
+   "flaky": 0,
+   "attempts": 2,
+   "attempts_passed": 2,
+   "errors": 0,
+   "tokens_avg": 1854,
+   "cost_total": null,
+   "elapsed_p50": 2.087
+  },
+  "negative": {
+   "cases": 1,
+   "pass_all": 1,
+   "pass_any": 1,
+   "flaky": 0,
+   "attempts": 1,
+   "attempts_passed": 1,
+   "errors": 0,
+   "tokens_avg": 2438,
+   "cost_total": null,
+   "elapsed_p50": 4.947
+  },
+  "разом": {
+   "cases": 3,
+   "pass_all": 3,
+   "pass_any": 3,
+   "flaky": 0,
+   "attempts": 3,
+   "attempts_passed": 3,
+   "errors": 0,
+   "tokens_avg": 2049,
+   "cost_total": null,
+   "elapsed_p50": 2.848
+  }
+ }
+}
